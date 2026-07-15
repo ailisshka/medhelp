@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Симуляция первой помощи — MedHelp</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">MedHelp</h1>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="about.html" class="nav-link">О проекте</a>
+                <a href="test.html" class="nav-link active">Пройти Тест</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container content">
+        <section class="quiz-section">
+            <h2 class="section-title">Симулятор экстренных ситуаций</h2>
+            
+            <div id="quiz-container" class="about-card">
+                
+                <!-- ОКНО 1: Дисклеймер (Правила) — показывается ПЕРВЫМ -->
+                <div id="start-box" style="text-align: center; padding: 20px 0;">
+                    <h3 class="card-title" style="color: var(--accent-neon); font-size: 1.8rem; margin-bottom: 20px;">Внимание: Симуляция реального времени</h3>
+                    <p style="font-size: 1.1rem; color: #e2e8f0; margin-bottom: 15px; line-height: 1.6;">
+                        В экстренных ситуациях у вас нет времени гуглить или сомневаться. Каждая секунда промедления снижает шансы человека на выживание.
+                    </p>
+                    <div style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3); padding: 15px; border-radius: 12px; margin-bottom: 30px; text-align: left;">
+                        <span style="color: #ef4444; font-weight: bold; display: block; margin-bottom: 5px;">⚠️ Правила симулятора:</span>
+                        <p style="margin: 5px 0; color: #cbd5e1;">• На каждый вопрос у вас есть ровно <strong>20 секунд</strong>.</p>
+                        <p style="margin: 5px 0; color: #cbd5e1;">• Если время выйдет — ситуация посчитается проваленной.</p>
+                        <p style="margin: 5px 0; color: #cbd5e1;">• После выбора ответа вы увидите подробный медицинский разбор ситуации.</p>
+                    </div>
+                    <button id="start-quiz-btn" class="btn-cta" style="border: none; cursor: pointer; padding: 15px 40px; font-size: 1.2rem;">Начать симуляцию</button>
+                </div>
+
+                <!-- ОКНО 2: Окно теста с вопросами — изначально скрыто (класс hidden) -->
+                <div id="question-box" class="hidden">
+                    <div id="timer-box" style="font-size: 1.25rem; color: #ef4444; font-weight: bold; margin-bottom: 20px; text-align: right; background: rgba(239, 68, 68, 0.05); padding: 8px 15px; border-radius: 8px; display: inline-block; float: right;">
+                        ⏱️ Время: <span id="timer-count">20</span> сек.
+                    </div>
+                    <div style="clear: both;"></div>
+
+                    <!-- Картинка к вопросу -->
+                    <div class="quiz-image-container" style="width: 100%; max-height: 250px; overflow: hidden; border-radius: 12px; margin-bottom: 25px; display: none; border: 1px solid var(--glass-border);">
+                        <img id="quiz-img" src="" alt="Ситуация" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+
+                    <h3 id="question-text" class="card-title" style="margin-bottom: 25px; font-size: 1.4rem;">Загрузка вопроса...</h3>
+                    <div id="options-container" style="display: flex; flex-direction: column; gap: 15px;"></div>
+                </div>
+
+                <!-- ОКНО 3: Результаты — изначально скрыто -->
+                <div id="result-box" class="hidden" style="text-align: center;">
+                    <h3 class="card-title" style="color: var(--accent-neon); font-size: 2rem; margin-bottom: 20px;">Тест завершен!</h3>
+                    <p id="result-text" style="font-size: 1.2rem; margin-bottom: 30px; color: #e2e8f0; line-height: 1.6;"></p>
+                    <button id="restart-btn" class="btn-cta" style="border: none; cursor: pointer;">Пройти заново</button>
+                </div>
+
+                
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Проверь путь! Если файлы в папке js, напиши src="js/test.js" -->
+    <script src="js/test.js"></script>
+    
+</body>
+</html>

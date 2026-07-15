@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedHelp — Обучение первой помощи</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Шапка и Главный баннер (Hero Section) -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">MedHelp</h1>
+            <p class="subtitle">Простые и интерактивные инструкции по первой медицинской помощи, доступные каждому</p>
+            <nav class="nav">
+                <a href="index.html" class="nav-link active">Главная</a>
+                <a href="about.html" class="nav-link">О проекте</a>
+                <a href="test.html" class="nav-link">Пройти Тест</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный контент -->
+    <main class="container content">
+        
+        <!-- Блок статистики (Инфографика) -->
+        <section class="info-section">
+            <div class="info-box">
+                <span class="info-num">5-7</span>
+                <p class="info-text">минут есть на спасение человека до приезда скорой помощи при остановке дыхания.</p>
+            </div>
+            <div class="info-box">
+                <span class="info-num">10%</span>
+                <p class="info-text">шансов на выживание теряется с каждой минутой промедления без помощи.</p>
+            </div>
+        </section>
+
+        <!-- Раздел с карточками обучения -->
+        <section class="topics-section">
+            <h2 id="theory-section" class="section-title">Выберите тему для изучения:</h2>
+            <div id="topics-container" class="grid-container"></div>
+        </section>
+
+        <!-- Блок призыва перейти к тестам -->
+        <section class="cta-section">
+            <h2>Изучил теорию? Проведи симуляцию!</h2>
+            <p>Закрепи знания с помощью интерактивных квизов и узнай, сможешь ли ты правильно среагировать в реальной ситуации.</p>
+            <a href="test.html" class="btn-cta">Перейти к тестам</a>
+        </section>
+
+    </main>
+
+    <!-- Модальное окно для отображения пошагового гайда -->
+    <div id="modal" class="modal hidden">
+        <div class="modal-content">
+            <span id="close-modal" class="close-btn">&times;</span>
+            <h3 id="modal-title">Название темы</h3>
+            <ol id="modal-steps" class="steps-list"></ol>
+        </div>
+    </div>
+
+    <!-- Подключаем скрипты -->
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
