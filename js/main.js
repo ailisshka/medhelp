@@ -5,27 +5,22 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalTitle = document.getElementById('modal-title');
     const modalSteps = document.getElementById('modal-steps');
 
-    // Очищаем главный контейнер перед генерацией
     topicsContainer.innerHTML = '';
 
     // Перебираем категории
     aidCategories.forEach(category => {
-        // 1. Создаем блок-обертку для всей категории (чтобы ничего не смешивалось)
         const categorySection = document.createElement('div');
         categorySection.className = 'category-section';
-        categorySection.style.marginBottom = '50px'; // Отступ между разделами
+        categorySection.style.marginBottom = '50px'; 
 
-        // 2. Добавляем заголовок раздела
         const categoryHeader = document.createElement('h3');
         categoryHeader.className = 'category-title';
         categoryHeader.textContent = category.title;
         categorySection.appendChild(categoryHeader);
 
-        // 3. Создаем отдельную сетку для карточек внутри ЭТОЙ категории
         const grid = document.createElement('div');
         grid.className = 'grid-container';
 
-        // 4. Генерируем карточки и складываем их только в этот грид
         for (let key in category.topics) {
             const topic = category.topics[key];
             

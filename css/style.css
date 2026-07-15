@@ -1,26 +1,24 @@
-/* Подключаем современный технологичный шрифт */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
 
 :root {
-    /* Навороченная неоново-медицинская палитра */
-    --bg-global: #0f172a;        /* Глубокий темно-синий/угольный фон */
-    --card-bg: rgba(30, 41, 59, 0.7); /* Полупрозрачный темный для эффекта стекла */
-    --accent-neon: #00f2fe;      /* Неоновый бирюзовый (пульс, жизнь) */
-    --accent-red: #ff4757;       /* Сочный красный для критически важных элементов */
-    --text-primary: #f8fafc;     /* Белоснежный для заголовков */
-    --text-secondary: #94a3b8;   /* Мягкий серый для описаний */
+    --bg-global: #0f172a;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --accent-neon: #00f2fe;
+    --accent-red: #ff4757;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
     --glass-border: rgba(255, 255, 255, 0.08);
 }
 
-/* Общие сбросы и базовая магия */
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: 'Montserrat', sans-serif;
-    html {
-    scroll-behavior: smooth; /* Делает прокрутку плавной и приятной */
 }
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
@@ -28,8 +26,7 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
-    /* Мягкий фоновый градиент на весь экран */
-    background-image: 
+    background-image:
         radial-gradient(circle at 80% 20%, rgba(0, 242, 254, 0.15) 0%, transparent 40%),
         radial-gradient(circle at 10% 80%, rgba(255, 71, 87, 0.1) 0%, transparent 40%);
     background-attachment: fixed;
@@ -41,10 +38,10 @@ body {
     margin: 0 auto;
 }
 
-/* Навороченная Шапка (Header) */
+/* Хедер */
 .header {
     background: rgba(15, 23, 42, 0.8);
-    backdrop-filter: blur(12px); /* Размытие заднего фона */
+    backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--glass-border);
     padding: 40px 0;
@@ -67,11 +64,9 @@ body {
 .subtitle {
     font-size: 1.1rem;
     color: var(--text-secondary);
-    font-weight: 400;
     margin-bottom: 25px;
 }
 
-/* Крутая Навигация */
 .nav {
     display: flex;
     justify-content: center;
@@ -104,7 +99,6 @@ body {
     box-shadow: 0 4px 20px rgba(0, 242, 254, 0.4);
 }
 
-/* Секция контента */
 .content {
     padding: 60px 0;
 }
@@ -117,14 +111,21 @@ body {
     text-align: center;
 }
 
-/* Сетка футуристичных карточек */
+/* Карточки */
 .grid-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    width: 100%;
 }
 
-/* Стеклянная карточка (Glassmorphism) */
+@media (max-width: 992px) {
+    .grid-container { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 576px) {
+    .grid-container { grid-template-columns: 1fr; }
+}
+
 .card {
     background: var(--card-bg);
     backdrop-filter: blur(10px);
@@ -140,14 +141,11 @@ body {
     overflow: hidden;
 }
 
-/* Декоративное свечение внутри карточки */
 .card::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.03), transparent);
     transform: translateX(-100%);
     transition: transform 0.6s ease;
@@ -177,7 +175,7 @@ body {
     flex-grow: 1;
 }
 
-/* Дизайнерские кнопки */
+/* Кнопки */
 .btn {
     background: linear-gradient(135deg, var(--accent-red), #ff6b81);
     color: var(--text-primary);
@@ -202,13 +200,10 @@ body {
     transform: translateY(1px);
 }
 
-/* Навороченное Модальное Окно */
 .modal {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
     background-color: rgba(15, 23, 42, 0.85);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -241,8 +236,7 @@ body {
 
 .close-btn {
     position: absolute;
-    top: 20px;
-    right: 25px;
+    top: 20px; right: 25px;
     font-size: 2.5rem;
     cursor: pointer;
     color: var(--text-secondary);
@@ -270,7 +264,6 @@ body {
     margin-bottom: 22px;
     font-size: 1.1rem;
     color: #e2e8f0;
-    font-weight: 400;
 }
 
 .step-item::marker {
@@ -279,9 +272,6 @@ body {
     font-size: 1.2rem;
 }
 
-/* --- Дополнительные стили для главной страницы MedHelp --- */
-
-/* Блок инфографики */
 .info-section {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -290,9 +280,7 @@ body {
 }
 
 @media (max-width: 768px) {
-    .info-section {
-        grid-template-columns: 1fr;
-    }
+    .info-section { grid-template-columns: 1fr; }
 }
 
 .info-box {
@@ -312,8 +300,8 @@ body {
     color: var(--accent-neon);
     text-shadow: 0 0 10px rgba(0, 242, 254, 0.3);
     line-height: 1;
-    white-space: nowrap; /* Запрещает перенос дефиса и цифр */
-    flex-shrink: 0;      /* Не дает блоку сжиматься, если текст рядом длинный */
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .info-text {
@@ -321,12 +309,10 @@ body {
     color: var(--text-secondary);
 }
 
-/* Секция тем */
 .topics-section {
     margin-bottom: 70px;
 }
 
-/* Блок призыва к тестам (CTA) */
 .cta-section {
     background: linear-gradient(135deg, rgba(30, 41, 59, 0.8), rgba(15, 23, 42, 0.9));
     border: 1px solid rgba(0, 242, 254, 0.1);
@@ -371,7 +357,7 @@ body {
     box-shadow: 0 8px 25px rgba(0, 242, 254, 0.5);
 }
 
-/* --- Стили для блока "О проекте" --- */
+/* О проекте */
 .about-section {
     margin-bottom: 60px;
 }
@@ -390,7 +376,6 @@ body {
     color: #e2e8f0;
     font-size: 1.1rem;
     margin-bottom: 20px;
-    font-weight: 400;
 }
 
 .about-card p:last-child {
@@ -402,32 +387,6 @@ body {
     font-weight: 600;
 }
 
-/* Заголовки разделов (категорий) в сетке карточек */
-.category-title {
-    font-size: 1.6rem;
-    color: var(--accent-neon);
-    margin-bottom: 25px;
-    margin-top: 20px;
-    font-weight: 600;
-    width: 100%;
-    border-bottom: 1px solid rgba(0, 242, 254, 0.2);
-    padding-bottom: 10px;
-}
-
-/* Контейнер для всей секции тем */
-#topics-container {
-    display: block;
-    width: 100%;
-}
-
-/* Обертка для каждой категории */
-.category-section {
-    display: block;
-    width: 100%;
-    margin-bottom: 40px;
-}
-
-/* Заголовок категории — теперь он гордо стоит НАД карточками */
 .category-title {
     font-size: 1.6rem;
     color: var(--accent-neon);
@@ -439,26 +398,113 @@ body {
     padding-bottom: 8px;
 }
 
-/* А вот и наша линия (ряд) для карточек */
-.grid-container {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr); /* Ровно 3 карточки в линию */
-    gap: 20px;                             /* Расстояние между ними */
+#topics-container {
+    display: block;
     width: 100%;
 }
 
-/* Адаптивность: если экран маленький (телефон), карточки перестроятся */
-@media (max-width: 992px) {
-    .grid-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 в линию на планшетах */
-    }
-}
-@media (max-width: 576px) {
-    .grid-container {
-        grid-template-columns: 1fr; /* 1 в линию на телефонах */
-    }
+.category-section {
+    display: block;
+    width: 100%;
+    margin-bottom: 40px;
 }
 
-.hidden {
-    display: none !important;
+.scenario-media {
+    width: 100%;
+    max-height: 520px;
+    min-height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+    background: #000;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.scenario-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* Таймер */
+.timer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--glass-border);
+    color: var(--accent-red);
+    font-weight: 600;
+    padding: 10px 20px;
+    border-radius: 30px;
+    float: right;
+    margin-bottom: 20px;
+}
+
+/* Вопрос */
+.question-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    clear: both;
+}
+
+/* Варианты ответа */
+.answer-option {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    color: var(--text-primary);
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 18px 24px;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.answer-option:hover {
+    border-color: var(--accent-neon);
+    background: rgba(0, 242, 254, 0.06);
+    transform: translateX(4px);
+}
+
+.answer-option.wrong {
+    background: linear-gradient(135deg, var(--accent-red), #ff6b81);
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(255, 71, 87, 0.35);
+}
+
+.answer-option.correct {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    border-color: transparent;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.35);
+}
+
+@media (max-width: 576px) {
+    body { font-size: 13px !important; }
+    
+    .logo { font-size: 2rem !important; margin-bottom: 5px; }
+    
+    .nav { gap: 8px; }
+    .nav-link { padding: 8px 15px; font-size: 0.85rem; }
+    
+    .section-title, .cta-section h2 { font-size: 1.5rem !important; }
+    
+    .info-box { padding: 15px !important; gap: 10px !important; }
+    .info-num { font-size: 2rem !important; }
+    
+    .card { padding: 20px !important; }
+    .card-title { font-size: 1.2rem !important; }
+    
+    .cta-section { padding: 20px !important; }
+    .cta-section p { font-size: 0.95rem !important; }
 }
